@@ -214,7 +214,7 @@ class MainActivity : AppCompatActivity() {
     /**
      * Android TV boxes (e.g. Xiaomi TV Box) typically report 1920x1080 at xhdpi (2x density),
      * giving WebView a 960x540 CSS viewport and making everything look ~2x too large.
-     * Updating the page's viewport meta tag to a desktop width (default 1920) makes Chromium
+     * Updating the page's viewport meta tag to a desktop width (default 1720) makes Chromium
      * scale the layout cleanly to fit edge-to-edge like a desktop browser tab.
      */
     private fun applyDesktopViewport(view: WebView?) {
