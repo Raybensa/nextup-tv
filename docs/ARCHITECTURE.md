@@ -49,9 +49,10 @@ nextup-tv/
         ├── AndroidManifest.xml          # Permissions, Leanback + standard launcher config
         ├── java/com/nextupkaraoke/tv/
         │   ├── MainActivity.kt          # Fullscreen WebView kiosk, auto-retry, D-pad menu
-        │   ├── SetupActivity.kt         # QR pairing screen, manual URL dialog, lifecycle
-        │   ├── TvPairingServer.kt       # Temporary embedded HTTP server (port 8765)
-        │   ├── TvPrefs.kt               # SharedPreferences storage & URL normalization
+        │   ├── SetupActivity.kt         # 6-digit pairing UI, local QR fallback, manual dialog
+        │   ├── TvCloudPairing.kt        # Zero-dependency HTTPS client for /api/tv-pair
+        │   ├── TvPairingServer.kt       # Temporary embedded HTTP server (port 8765 fallback)
+        │   ├── TvPrefs.kt               # SharedPreferences storage, viewport presets & version
         │   └── QrGenerator.kt           # Offline ZXing QR Bitmap generator
         └── res/
             ├── layout/

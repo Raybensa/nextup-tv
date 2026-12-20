@@ -13,14 +13,7 @@ object TvPrefs {
 
     /** Default CSS width tuned between 1600p and 1920p to match fullscreen desktop TV browsers. */
     const val DEFAULT_VIEWPORT_WIDTH = 1720
-    const val VIEWPORT_WIDTH_COMPACT = 1920
-    const val VIEWPORT_WIDTH_NORMAL = 1720
-    const val VIEWPORT_WIDTH_LARGE = 1440
-    val VIEWPORT_WIDTH_PRESETS = listOf(
-        VIEWPORT_WIDTH_COMPACT,
-        VIEWPORT_WIDTH_NORMAL,
-        VIEWPORT_WIDTH_LARGE
-    )
+    val VIEWPORT_WIDTH_PRESETS = listOf(1920, 1800, 1720, 1680, 1600, 1440, 1280, 0)
 
     fun getTvUrl(context: Context): String? {
         val raw = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -30,9 +23,8 @@ object TvPrefs {
     }
 
     fun getViewportWidth(context: Context): Int {
-        val saved = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .getInt(KEY_VIEWPORT_WIDTH, DEFAULT_VIEWPORT_WIDTH)
-        return if (saved in VIEWPORT_WIDTH_PRESETS) saved else DEFAULT_VIEWPORT_WIDTH
     }
 
     fun saveViewportWidth(context: Context, widthPx: Int) {
@@ -51,10 +43,8 @@ object TvPrefs {
         }
     }
 
-    fun formatViewportLabel(widthPx: Int): String = when (widthPx) {
-        VIEWPORT_WIDTH_COMPACT -> "Size: Compact"
-        VIEWPORT_WIDTH_LARGE -> "Size: Large"
-        else -> "Size: Normal"
+    fun formatViewportLabel(widthPx: Int): String {
+        return if (widthPx <= 0) "Scale: Auto" else "Scale: ${widthPx}p"
     }
 
     fun getAppVersionLabel(context: Context): String {

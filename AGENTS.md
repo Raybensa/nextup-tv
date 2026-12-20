@@ -17,7 +17,8 @@ Before making changes, read:
   - `assets/nextup-tv-logo.png` (1024×1024 logo with NextUp purple mic + `TV` pill)
   - `app/src/main/res/drawable-nodpi/tv_banner.png` (640×360 Leanback TV banner)
   - `app/src/main/res/drawable-nodpi/ic_launcher_foreground_img.png` (432×432 adaptive icon foreground)
-- **QR phone-to-TV setup:** `SetupActivity` + `TvPairingServer` (embedded HTTP server on port `8765`, random 6-hex-char session token) + offline ZXing QR code (`QrGenerator`). Auto-appends `mode=tv` if missing.
+- **6-digit cloud pairing code (primary):** `SetupActivity` + `TvCloudPairing` requests a 6-digit single-use code (`POST https://nextupkaraoke.com/api/tv-pair`) backed by Firestore `tvPairingCodes/{code}` (server-owned via Admin SDK, 10-min expiry, random `pollSecret`). Host enters the code in **Host Dashboard → Venues → Send to TV** (`POST /api/tv-pair/claim`). TV polls every 2.5s and saves the returned URL automatically — works from PC or phone and across AP/client-isolated venue Wi-Fi.
+- **Local QR & Manual URL (fallbacks):** `TvPairingServer` (embedded HTTP server on port `8765`, random 6-hex-char session token) + offline ZXing QR code (`QrGenerator`), toggled via **Local QR** (now shows full `?t=<token>` URL so PC browsers can open it directly too). Auto-appends `mode=tv` if missing.
 - **TV kiosk mode:** `MainActivity` with sticky immersive fullscreen, `FLAG_KEEP_SCREEN_ON`, `textZoom = 100`, stripped mobile UA tokens, `ConnectivityManager.NetworkCallback` auto-retry (10s timer), `onRenderProcessGone` recovery, and D-pad quick menu (**Back** / **Menu**).
 - **Version label:** Shown subtly on both the Setup screen and the Quick Menu bar via `TvPrefs.getAppVersionLabel(context)`.
 - **Viewport scaling (Xiaomi TV Box tested):**

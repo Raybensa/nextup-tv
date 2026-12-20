@@ -138,7 +138,7 @@
             android:layout_marginStart="12dp"
             android:background="@drawable/bg_button_secondary"
             android:paddingHorizontal="22dp"
-            android:text="Size: Normal"
+            android:text="Scale: 1720p"
             android:textAllCaps="false"
             android:textColor="@color/text_primary"
             android:textSize="15sp" />

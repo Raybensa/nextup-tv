@@ -6,14 +6,14 @@
     android:gravity="center"
     android:keepScreenOn="true"
     android:orientation="horizontal"
-    android:padding="48dp">
+    android:padding="40dp">
 
-    <!-- Left column: instructions and remote-friendly controls -->
+    <!-- Left column: simple 2-step 6-digit pairing instructions -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="36dp"
-        android:layout_weight="1.15"
+        android:layout_marginEnd="32dp"
+        android:layout_weight="1.1"
         android:orientation="vertical">
 
         <TextView
@@ -31,13 +31,13 @@
             android:layout_marginTop="10dp"
             android:text="@string/setup_title"
             android:textColor="@color/text_primary"
-            android:textSize="36sp"
+            android:textSize="34sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="18dp"
             android:lineSpacingExtra="4dp"
             android:text="@string/setup_step_1"
             android:textColor="@color/text_secondary"
@@ -53,19 +53,10 @@
             android:textSize="18sp" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:lineSpacingExtra="4dp"
-            android:text="@string/setup_step_3"
-            android:textColor="@color/text_secondary"
-            android:textSize="18sp" />
-
-        <TextView
             android:id="@+id/saved_url_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="18dp"
             android:ellipsize="middle"
             android:maxLines="2"
             android:textColor="@color/text_muted"
@@ -75,106 +66,160 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="24dp"
             android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_new_code"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_button_primary"
+                android:paddingHorizontal="24dp"
+                android:text="@string/btn_new_code"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_toggle_qr"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_button_secondary"
+                android:paddingHorizontal="20dp"
+                android:text="@string/btn_use_qr"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
 
             <Button
                 android:id="@+id/btn_enter_manual"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_button_primary"
-                android:paddingHorizontal="26dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_button_secondary"
+                android:paddingHorizontal="20dp"
                 android:text="@string/btn_enter_manual"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_refresh_network"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:layout_marginStart="12dp"
-                android:background="@drawable/bg_button_secondary"
-                android:paddingHorizontal="22dp"
-                android:text="@string/btn_refresh_network"
-                android:textAllCaps="false"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp" />
-
-            <Button
-                android:id="@+id/btn_resume_tv"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:layout_marginStart="12dp"
-                android:background="@drawable/bg_button_secondary"
-                android:paddingHorizontal="22dp"
-                android:text="@string/btn_resume_tv"
-                android:textAllCaps="false"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:visibility="gone" />
+                android:textSize="15sp" />
         </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_resume_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_secondary"
+            android:paddingHorizontal="22dp"
+            android:text="@string/btn_resume_tv"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="18dp"
             android:text="@string/remote_hint"
             android:textColor="@color/text_muted"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/setup_version_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:fontFamily="monospace"
             android:textColor="#636366"
             android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- Right column: QR code card -->
+    <!-- Right column: giant 6-digit pairing code card (+ optional local QR fallback) -->
     <LinearLayout
-        android:layout_width="320dp"
+        android:layout_width="340dp"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_panel"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
-
-        <FrameLayout
-            android:layout_width="256dp"
-            android:layout_height="256dp"
-            android:background="#FFFFFF"
-            android:padding="12dp">
-
-            <ImageView
-                android:id="@+id/qr_image"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/setup_step_2"
-                android:scaleType="fitCenter" />
-        </FrameLayout>
+        android:padding="28dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/pairing_fallback_label"
-            android:textColor="@color/text_muted"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/pairing_address_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:fontFamily="monospace"
-            android:gravity="center"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
+            android:letterSpacing="0.14"
+            android:text="@string/cloud_code_label"
+            android:textColor="@color/amethyst_bright"
+            android:textSize="12sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pairing_code_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.06"
+            android:text="···  ···"
+            android:textColor="@color/text_primary"
+            android:textSize="48sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pairing_status_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="@string/cloud_code_loading"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- Optional local QR fallback shown only when host toggles "Use Local QR" -->
+        <LinearLayout
+            android:id="@+id/qr_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:background="#FFFFFF"
+                android:padding="10dp">
+
+                <ImageView
+                    android:id="@+id/qr_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/btn_use_qr"
+                    android:scaleType="fitCenter" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/pairing_fallback_label"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/pairing_address_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>
