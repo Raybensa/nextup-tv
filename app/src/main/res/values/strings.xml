@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NextUp TV</string>
+    <string name="setup_badge">NEXTUP TV SETUP</string>
+    <string name="setup_title">Send Your TV Screen Link</string>
+    <string name="setup_step_1">1. Open NextUp Host Dashboard → Venues and copy your TV Queue URL.</string>
+    <string name="setup_step_2">2. Scan this QR code with your phone (same Wi-Fi).</string>
+    <string name="setup_step_3">3. Paste the URL on your phone and tap Display on TV.</string>
+    <string name="pairing_fallback_label">Or open this address on your phone:</string>
+    <string name="no_wifi_message">No Wi-Fi/Ethernet detected. Connect this TV box to your network, then press Refresh.</string>
+    <string name="btn_enter_manual">Enter URL Manually</string>
+    <string name="btn_resume_tv">Back to TV Screen</string>
+    <string name="btn_refresh_network">Refresh QR</string>
+    <string name="manual_dialog_title">Enter TV Screen URL</string>
+    <string name="manual_dialog_message">Paste or type your NextUp TV Queue URL.</string>
+    <string name="save_and_open">Save &amp; Open</string>
+    <string name="url_saved_toast">TV URL saved! Loading screen…</string>
+    <string name="invalid_url_toast">Please enter a valid http:// or https:// URL.</string>
+    <string name="current_url_format">Current URL: %1$s</string>
+    <string name="loading_tv">Loading NextUp TV…</string>
+    <string name="error_title">Connection Lost</string>
+    <string name="btn_retry">Retry Now</string>
+    <string name="btn_change_url">Change URL</string>
+    <string name="btn_reload">Reload</string>
+    <string name="btn_hide">Hide</string>
+    <string name="remote_hint">Tip: Press Back or Menu on your remote anytime to reload or change the TV URL.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimal glowing microphone glyph -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28c-6.63,0 -12,5.37 -12,12v14c0,6.63 5.37,12 12,12s12,-5.37 12,-12V40c0,-6.63 -5.37,-12 -12,-12z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,52c0,11.05 8.95,20 20,20s20,-8.95 20,-20"
+        android:strokeWidth="5"
+        android:strokeColor="#BF6BFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,72v12M43,84h22"
+        android:strokeWidth="5"
+        android:strokeColor="#BF6BFF"
+        android:strokeLineCap="round" />
+</vector>

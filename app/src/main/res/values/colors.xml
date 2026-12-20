@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_black">#000000</color>
+    <color name="bg_surface">#1C1C1E</color>
+    <color name="bg_surface_elevated">#2C2C2E</color>
+    <color name="amethyst">#9B30EB</color>
+    <color name="amethyst_bright">#BF6BFF</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#AEAEB2</color>
+    <color name="text_muted">#8E8E93</color>
+    <color name="accent_red">#FF453A</color>
+</resources>

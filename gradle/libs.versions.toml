@@ -1,0 +1,13 @@
+[versions]
+agp = "9.1.1"
+coreKtx = "1.15.0"
+appcompat = "1.7.0"
+zxingCore = "3.5.3"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxingCore" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
